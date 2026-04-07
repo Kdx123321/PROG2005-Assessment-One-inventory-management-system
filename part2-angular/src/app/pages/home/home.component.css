@@ -1,0 +1,158 @@
+/**
+ * PROG2005 - Programming Mobile Systems
+ * Assessment 2 - Part 2: Home Page Styles
+ * Author: Dexin Kong
+ * Student ID: 24832287
+ * 
+ * Responsive CSS for home page layout
+ * Supports both mobile and desktop screen sizes
+ */
+
+/* Main container - centers content and sets max width */
+.home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Hero Section - Gradient background with title and subtitle */
+.hero-section {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 40px;
+}
+
+/* Main title styling */
+.hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+/* Subtitle text styling */
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Date badge - shows current date */
+.date-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 20px;
+    border-radius: 25px;
+    margin-top: 15px;
+}
+
+/* Statistics Grid - Flexbox layout for cards */
+.stats-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+/* Individual stat card styling */
+.stat-card {
+    flex: 1;
+    min-width: 150px;
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+/* Hover effect for stat cards */
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Large number display in stat cards */
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+/* Label text below the number */
+.stat-label {
+    color: #666;
+    margin-top: 8px;
+}
+
+/* Call to Action Section - Contains navigation buttons */
+.cta-section {
+    text-align: center;
+    padding: 40px;
+    background: #f8f9fa;
+    border-radius: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Primary button styling */
+.btn-primary, .btn-secondary {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+/* Hover effect for buttons */
+.btn-primary:hover, .btn-secondary:hover {
+    transform: translateY(-2px);
+}
+
+/* Primary button gradient background */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+/* Secondary button gray background */
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+/**
+ * Responsive Design for Mobile Devices
+ * Adjusts layout when screen width is 768px or less
+ */
+@media (max-width: 768px) {
+    /* Smaller title on mobile */
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    /* Smaller stat cards on mobile */
+    .stat-card {
+        min-width: 120px;
+        padding: 15px;
+    }
+    
+    /* Smaller numbers on mobile */
+    .stat-number {
+        font-size: 1.8rem;
+    }
+    
+    /* Full width buttons on mobile */
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Stack buttons vertically on mobile */
+    .cta-section {
+        flex-direction: column;
+    }
+}
