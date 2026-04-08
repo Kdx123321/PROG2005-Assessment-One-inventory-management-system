@@ -1,0 +1,202 @@
+<div class="inventory-container">
+  <h1>Inventory Management System</h1>
+  
+  <!-- Message Display -->
+  <div class="message" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'" *ngIf="message">
+    {{message}}
+  </div>
+  
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button class="btn-add" (click)="toggleAddForm()">
+      {{showAddForm ? 'Cancel' : 'Add New Item'}}
+    </button>
+  </div>
+  
+  <!-- Add Item Form -->
+  <div class="form-section" *ngIf="showAddForm">
+    <h2>Add New Item</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Item ID *</label>
+        <input type="text" [(ngModel)]="formData.itemId" placeholder="Unique ID">
+      </div>
+      <div class="form-group">
+        <label>Item Name *</label>
+        <input type="text" [(ngModel)]="formData.itemName" placeholder="Item name">
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select [(ngModel)]="formData.category">
+          <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantity *</label>
+        <input type="number" [(ngModel)]="formData.quantity" min="0">
+      </div>
+      <div class="form-group">
+        <label>Price *</label>
+        <input type="number" [(ngModel)]="formData.price" min="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>Supplier Name *</label>
+        <input type="text" [(ngModel)]="formData.supplier" placeholder="Supplier name">
+      </div>
+      <div class="form-group">
+        <label>Stock Status *</label>
+        <select [(ngModel)]="formData.stockStatus">
+          <option *ngFor="let status of stockStatuses" [value]="status">{{status}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Popular Item *</label>
+        <select [(ngModel)]="formData.isPopular">
+          <option *ngFor="let opt of popularOptions" [value]="opt">{{opt}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Comment</label>
+        <input type="text" [(ngModel)]="formData.comment" placeholder="Optional comment">
+      </div>
+    </div>
+    <div class="form-buttons">
+      <button class="btn-submit" (click)="addItem()">Add Item</button>
+      <button class="btn-cancel" (click)="resetForm()">Clear</button>
+    </div>
+  </div>
+  
+  <!-- Edit/Delete Section -->
+  <div class="edit-section">
+    <h2>Find Item to Edit or Delete</h2>
+    <div class="search-box">
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Enter item name" (keyup.enter)="searchItem()">
+      <button class="btn-search" (click)="searchItem()">Search</button>
+      <button class="btn-clear" *ngIf="showEditSection" (click)="clearEditSection()">Clear</button>
+    </div>
+    
+    <!-- Edit Form -->
+    <div class="edit-form" *ngIf="showEditSection && selectedItem">
+      <h3>Edit Item: {{selectedItem.itemName}}</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Item ID</label>
+          <input type="text" [value]="selectedItem.itemId" disabled>
+          <small>ID cannot be changed</small>
+        </div>
+        <div class="form-group">
+          <label>Item Name *</label>
+          <input type="text" [(ngModel)]="selectedItem.itemName">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select [(ngModel)]="selectedItem.category">
+            <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity *</label>
+          <input type="number" [(ngModel)]="selectedItem.quantity" min="0">
+        </div>
+        <div class="form-group">
+          <label>Price *</label>
+          <input type="number" [(ngModel)]="selectedItem.price" min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Supplier Name *</label>
+          <input type="text" [(ngModel)]="selectedItem.supplier">
+        </div>
+        <div class="form-group">
+          <label>Stock Status *</label>
+          <select [(ngModel)]="selectedItem.stockStatus">
+            <option *ngFor="let status of stockStatuses" [value]="status">{{status}}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Popular Item *</label>
+          <select [(ngModel)]="selectedItem.isPopular">
+            <option *ngFor="let opt of popularOptions" [value]="opt">{{opt}}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Comment</label>
+          <input type="text" [(ngModel)]="selectedItem.comment">
+        </div>
+      </div>
+      <div class="form-buttons">
+        <button class="btn-update" (click)="updateItem()">Update Item</button>
+        <button class="btn-delete" (click)="deleteItem()">Delete Item</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- All Items Display -->
+  <div class="items-section">
+    <h2>All Inventory Items ({{allItems.length}} items)</h2>
+    <div class="items-table-container">
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Supplier</th>
+            <th>Stock Status</th>
+            <th>Popular</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of allItems">
+            <td>{{item.itemId}}</td>
+            <td>{{item.itemName}}</td>
+            <td>{{item.category}}</td>
+            <td>{{item.quantity}}</td>
+            <td>${{item.price}}</td>
+            <td>{{item.supplier}}</td>
+            <td>{{item.stockStatus}}</td>
+            <td>{{item.isPopular}}</td>
+          </tr>
+          <tr *ngIf="allItems.length === 0">
+            <td colspan="8" class="no-data">No items found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- Popular Items Display -->
+  <div class="popular-section">
+    <h2>Popular Items ({{popularItems.length}} items)</h2>
+    <div class="items-table-container">
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Supplier</th>
+            <th>Stock Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of popularItems">
+            <td>{{item.itemId}}</td>
+            <td>{{item.itemName}}</td>
+            <td>{{item.category}}</td>
+            <td>{{item.quantity}}</td>
+            <td>${{item.price}}</td>
+            <td>{{item.supplier}}</td>
+            <td>{{item.stockStatus}}</td>
+          </tr>
+          <tr *ngIf="popularItems.length === 0">
+            <td colspan="7" class="no-data">No popular items found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

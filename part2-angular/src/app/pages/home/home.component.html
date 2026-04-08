@@ -1,45 +1,31 @@
-<!--
-  PROG2005 - Programming Mobile Systems
-  Assessment 2 - Part 2: Home Page Template
-  Author: Dexin Kong
-  Student ID: 24832287
-  
-  Home page layout with hero section, statistics cards, and call-to-action buttons
--->
-
 <div class="home-container">
-    
-    <!-- Hero Section - Main title and description -->
-    <div class="hero-section">
-        <h1>Inventory Management System</h1>
-        <p class="subtitle">Professional inventory tracking solution</p>
-        <div class="date-badge">{{ currentDate | date:'fullDate' }}</div>
+  <h1>Welcome to Inventory Management System</h1>
+  
+  <div class="description">
+    <p>This system helps you manage your inventory efficiently. You can add, edit, delete, and search for items in your database.</p>
+  </div>
+  
+  <div class="stats-container">
+    <div class="stat-card">
+      <h3>Total Items</h3>
+      <div class="stat-number">{{totalItems}}</div>
     </div>
-
-    <!-- Statistics Grid - Shows inventory summary -->
-    <div class="stats-grid">
-        <!-- Total Items Card -->
-        <div class="stat-card">
-            <div class="stat-number">{{ totalItems }}</div>
-            <div class="stat-label">Total Items</div>
-        </div>
-        
-        <!-- Popular Items Card -->
-        <div class="stat-card">
-            <div class="stat-number">{{ popularCount }}</div>
-            <div class="stat-label">Popular Items</div>
-        </div>
-        
-        <!-- Low Stock Alert Card -->
-        <div class="stat-card">
-            <div class="stat-number">{{ lowStockCount }}</div>
-            <div class="stat-label">Low Stock Alert</div>
-        </div>
+    <div class="stat-card">
+      <h3>Popular Items</h3>
+      <div class="stat-number">{{popularCount}}</div>
     </div>
-
-    <!-- Call to Action Section - Navigation buttons -->
-    <div class="cta-section">
-        <a routerLink="/inventory" class="btn-primary">Manage Items</a>
-        <a routerLink="/search" class="btn-secondary">Search Inventory</a>
+    <div class="stat-card">
+      <h3>Low Stock Items</h3>
+      <div class="stat-number">{{lowStockCount}}</div>
     </div>
+  </div>
+  
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="action-links">
+      <a href="/inventory" class="action-btn">Manage Inventory</a>
+      <a href="/search" class="action-btn">Search Items</a>
+      <a href="/help" class="action-btn">Need Help?</a>
+    </div>
+  </div>
 </div>

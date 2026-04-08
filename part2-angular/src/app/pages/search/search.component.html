@@ -1,0 +1,53 @@
+<div class="search-container">
+  <h1>Search Inventory Items</h1>
+  
+  <!-- Search Form -->
+  <div class="search-form">
+    <div class="search-input-group">
+      <label for="searchTerm">Item Name:</label>
+      <input 
+        type="text" 
+        id="searchTerm"
+        [(ngModel)]="searchTerm" 
+        placeholder="Enter item name..."
+        (keyup.enter)="searchItems()">
+    </div>
+    
+    <div class="search-input-group">
+      <label for="category">Category:</label>
+      <select id="category" [(ngModel)]="selectedCategory">
+        <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+      </select>
+    </div>
+    
+    <div class="search-buttons">
+      <button class="btn-search" (click)="searchItems()">Search</button>
+      <button class="btn-clear" (click)="clearSearch()">Clear</button>
+    </div>
+  </div>
+  
+  <!-- Search Results -->
+  <div class="results-section" *ngIf="searchResults.length > 0">
+    <h2>Search Results ({{searchResults.length}} items found)</h2>
+    <div class="items-grid">
+      <div class="item-card" *ngFor="let item of searchResults">
+        <h3>{{item.itemName}}</h3>
+        <div class="item-details">
+          <p><strong>ID:</strong> {{item.itemId}}</p>
+          <p><strong>Category:</strong> {{item.category}}</p>
+          <p><strong>Quantity:</strong> {{item.quantity}}</p>
+          <p><strong>Price:</strong> ${{item.price}}</p>
+          <p><strong>Supplier:</strong> {{item.supplier}}</p>
+          <p><strong>Stock Status:</strong> {{item.stockStatus}}</p>
+          <p><strong>Popular Item:</strong> {{item.isPopular}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- No Results Message -->
+  <div class="no-results" *ngIf="hasSearched && searchResults.length === 0">
+    <p>No items found matching your search criteria.</p>
+    <p>Try different keywords or clear the filters.</p>
+  </div>
+</div>
