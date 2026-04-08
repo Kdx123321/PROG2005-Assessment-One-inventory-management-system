@@ -1,5 +1,10 @@
-// Inventory Management System - Part 1
-// PROG2005 Assessment
+/**
+ * PROG2005 - Programming Mobile Systems
+ * Assessment 2 - Part 1: TypeScript Inventory System
+ * Author: Dexin Kong
+ * Student ID: 24832287
+ * Description: TypeScript inventory management system with CRUD operations
+ */
 
 interface InventoryItem {
     itemId: string;
